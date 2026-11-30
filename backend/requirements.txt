@@ -1,0 +1,12 @@
+Django>=5.2,<5.3
+djangorestframework
+djangorestframework-simplejwt
+drf-spectacular
+django-filter
+django-cors-headers
+psycopg[binary]
+django-redis
+channels
+channels-redis
+daphne
+coverage
