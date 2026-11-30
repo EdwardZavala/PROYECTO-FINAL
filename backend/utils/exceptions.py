@@ -14,6 +14,7 @@ class AccesoNoAutorizado(AppError):
     pass
 
 
+# --- Caja ---
 class CajaNoAbierta(ReglaNegocioViolada):
     pass
 
@@ -22,11 +23,37 @@ class CajaYaAbierta(ReglaNegocioViolada):
     pass
 
 
+class CajaYaCerrada(ReglaNegocioViolada):
+    pass
+
+
+class MontoInvalido(ReglaNegocioViolada):
+    pass
+
+
+# --- Inventario / productos ---
 class ProductoSinStock(ReglaNegocioViolada):
     pass
 
 
 class MargenInvalido(ReglaNegocioViolada):
+    pass
+
+
+# --- Ventas ---
+class VentaSinItems(ReglaNegocioViolada):
+    pass
+
+
+class CantidadInvalida(ReglaNegocioViolada):
+    pass
+
+
+class DescuentoInvalido(ReglaNegocioViolada):
+    pass
+
+
+class MetodoPagoInvalido(ReglaNegocioViolada):
     pass
 
 
