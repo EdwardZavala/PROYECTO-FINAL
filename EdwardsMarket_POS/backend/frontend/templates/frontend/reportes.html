@@ -1,0 +1,56 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block titulo %}Reportes | EdwardsMarket POS{% endblock %}
+{% block roles %}ADMIN,SUPERVISOR{% endblock %}
+{% block contenido %}
+<ul class="nav nav-tabs mb-3">
+  <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-dia">Ventas del día</button></li>
+  <li class="nav-item" id="li-utilidad"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-utilidad">Utilidad</button></li>
+  <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-stock">Stock crítico</button></li>
+  <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-go">Consolidado (Go)</button></li>
+</ul>
+<div class="tab-content">
+  <div class="tab-pane fade show active" id="tab-dia">
+    <div class="d-flex gap-2 mb-3"><input type="date" id="dia-fecha" class="form-control" style="max-width:200px">
+      <button class="btn btn-primary" id="dia-ver">Ver</button></div>
+    <div class="row g-3 mb-3" id="dia-tarjetas"></div>
+    <div class="row g-3">
+      <div class="col-lg-7"><div class="card"><div class="card-header fw-semibold">Top 5 productos (unidades)</div>
+        <div class="card-body"><canvas id="grafico-top" height="130"></canvas></div></div></div>
+      <div class="col-lg-5"><div class="card"><div class="card-header fw-semibold">Por método de pago</div>
+        <div class="card-body"><table class="table table-sm mb-0"><thead><tr><th>Método</th><th class="text-end">Ventas</th><th class="text-end">Total</th></tr></thead>
+        <tbody id="dia-metodos"></tbody></table></div></div></div>
+    </div>
+  </div>
+  <div class="tab-pane fade" id="tab-utilidad">
+    <div class="d-flex gap-2 mb-3"><select id="ut-periodo" class="form-select" style="max-width:200px">
+      <option value="hoy">Hoy</option><option value="semana">Últimos 7 días</option><option value="mes" selected>Este mes</option><option value="anio">Este año</option></select>
+      <button class="btn btn-primary" id="ut-ver">Ver</button></div>
+    <div class="row g-3 mb-3" id="ut-tarjetas"></div>
+    <div class="card"><div class="card-header fw-semibold">Ingresos vs. costo por día</div>
+      <div class="card-body"><canvas id="grafico-utilidad" height="110"></canvas></div></div>
+  </div>
+  <div class="tab-pane fade" id="tab-stock">
+    <div class="card"><div class="card-body tabla-scroll"><table class="table table-sm align-middle">
+      <thead><tr><th>Producto</th><th>Categoría</th><th class="text-end">Stock</th><th class="text-end">Mínimo</th><th>Estado</th></tr></thead>
+      <tbody id="stock-tabla"></tbody></table></div></div>
+  </div>
+  <div class="tab-pane fade" id="tab-go">
+    <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+      <input type="date" id="go-fecha" class="form-control" style="max-width:200px">
+      <button class="btn btn-primary" id="go-ver">Consultar servicio en Go</button>
+      <span class="text-muted small" id="go-meta"></span>
+    </div>
+    <div class="row g-3 mb-3" id="go-tarjetas"></div>
+    <div class="row g-3">
+      <div class="col-lg-7"><div class="card"><div class="card-header fw-semibold">Ventas por hora (S/)</div>
+        <div class="card-body"><canvas id="grafico-hora" height="130"></canvas></div></div></div>
+      <div class="col-lg-5"><div class="card"><div class="card-header fw-semibold">Ventas por cajero</div>
+        <div class="card-body"><table class="table table-sm mb-0"><thead><tr><th>Cajero</th><th class="text-end">Ventas</th><th class="text-end">Total</th></tr></thead>
+        <tbody id="go-cajeros"></tbody></table></div></div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block librerias %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>{% endblock %}
+{% block scripts %}<script src="{% static 'frontend/js/reportes.js' %}"></script>{% endblock %}

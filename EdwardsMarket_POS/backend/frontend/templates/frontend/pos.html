@@ -1,0 +1,67 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block titulo %}Vender | EdwardsMarket POS{% endblock %}
+{% block contenido %}
+<div id="banner-caja" class="alert alert-secondary py-2">Verificando caja…</div>
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="card">
+      <div class="card-body">
+        <label class="form-label fw-semibold" for="buscador"><i class="bi bi-upc-scan"></i> Buscar producto (nombre o código de barra)</label>
+        <input id="buscador" class="form-control form-control-lg" placeholder="Escribe o escanea el código y presiona Enter" autocomplete="off" autofocus>
+        <div id="resultados" class="list-group mt-3"></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card ticket-sticky">
+      <div class="card-header fw-semibold"><i class="bi bi-receipt"></i> Ticket de venta</div>
+      <div class="card-body">
+        <div class="tabla-scroll">
+          <table class="table table-sm align-middle mb-2">
+            <thead><tr><th>Producto</th><th>Cant.</th><th class="text-end">Subtotal</th><th></th></tr></thead>
+            <tbody id="ticket"><tr><td colspan="4" class="text-muted text-center">Agrega productos…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="row g-2 mb-2">
+          <div class="col-7">
+            <label class="form-label small mb-0" for="politica">Descuento</label>
+            <select id="politica" class="form-select form-select-sm"></select>
+          </div>
+          <div class="col-5 d-none" id="caja-manual">
+            <label class="form-label small mb-0" for="monto-manual">Monto (S/)</label>
+            <input id="monto-manual" type="number" min="0" step="0.01" class="form-control form-control-sm" value="0">
+          </div>
+        </div>
+        <div id="aviso" class="small text-danger mb-2"></div>
+        <dl class="row mb-1 small">
+          <dt class="col-6">Subtotal</dt><dd class="col-6 text-end" id="t-subtotal">S/ 0.00</dd>
+          <dt class="col-6">Descuento</dt><dd class="col-6 text-end text-success" id="t-descuento">S/ 0.00</dd>
+          <dt class="col-6">IGV (18%)</dt><dd class="col-6 text-end" id="t-igv">S/ 0.00</dd>
+        </dl>
+        <div class="d-flex justify-content-between align-items-center border-top pt-2 mb-3">
+          <span class="fw-semibold">TOTAL</span><span class="total-grande" id="t-total">S/ 0.00</span>
+        </div>
+        <div class="row g-2 mb-3">
+          <div class="col-6">
+            <label class="form-label small mb-0" for="metodo">Método de pago</label>
+            <select id="metodo" class="form-select">
+              <option>EFECTIVO</option><option>YAPE</option><option>PLIN</option><option>TARJETA</option><option>TRANSFERENCIA</option>
+            </select>
+          </div>
+          <div class="col-6" id="caja-recibido">
+            <label class="form-label small mb-0" for="recibido">Monto recibido</label>
+            <input id="recibido" type="number" min="0" step="0.01" class="form-control">
+            <div class="small mt-1">Vuelto: <strong id="vuelto">S/ 0.00</strong></div>
+          </div>
+        </div>
+        <div class="d-grid gap-2">
+          <button id="btn-cobrar" class="btn btn-success btn-lg" disabled><i class="bi bi-cash-coin"></i> Cobrar</button>
+          <button id="btn-limpiar" class="btn btn-outline-secondary btn-sm">Vaciar ticket</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'frontend/js/pos.js' %}"></script>{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block titulo %}Caja | EdwardsMarket POS{% endblock %}
+{% block contenido %}
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div id="panel-caja"></div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card">
+      <div class="card-header fw-semibold"><i class="bi bi-clock-history"></i> Historial de cajas</div>
+      <div class="card-body tabla-scroll">
+        <table class="table table-sm align-middle">
+          <thead><tr><th>#</th><th>Nombre</th><th>Cajero</th><th>Apertura</th><th>Cierre</th><th class="text-end">Saldo inicial</th><th class="text-end">Saldo final</th><th>Estado</th></tr></thead>
+          <tbody id="historial"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'frontend/js/caja.js' %}"></script>{% endblock %}

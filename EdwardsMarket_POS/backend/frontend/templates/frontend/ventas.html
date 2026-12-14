@@ -1,0 +1,35 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block titulo %}Ventas | EdwardsMarket POS{% endblock %}
+{% block contenido %}
+<div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+  <h5 class="mb-0 me-3">Historial de ventas</h5>
+  <select id="f-estado" class="form-select" style="max-width:200px">
+    <option value="">Todas</option><option value="COMPLETADA">Completadas</option><option value="ANULADA">Anuladas</option></select>
+  <select id="f-metodo" class="form-select" style="max-width:200px">
+    <option value="">Todos los métodos</option><option>EFECTIVO</option><option>YAPE</option><option>PLIN</option><option>TARJETA</option><option>TRANSFERENCIA</option></select>
+</div>
+<div class="card"><div class="card-body tabla-scroll">
+  <table class="table table-hover table-sm align-middle">
+    <thead><tr><th>#</th><th>Fecha</th><th>Cajero</th><th>Método</th><th class="text-end">Descuento</th><th class="text-end">Total</th><th>Estado</th><th></th></tr></thead>
+    <tbody id="tabla"></tbody>
+  </table>
+  <div class="d-flex justify-content-between align-items-center">
+    <span class="text-muted small" id="info"></span>
+    <div class="btn-group btn-group-sm"><button class="btn btn-outline-secondary" id="ant">Anterior</button><button class="btn btn-outline-secondary" id="sig">Siguiente</button></div>
+  </div>
+</div></div>
+
+<div class="modal fade" id="modal-detalle" tabindex="-1"><div class="modal-dialog"><div class="modal-content">
+  <div class="modal-header"><h5 class="modal-title" id="detalle-titulo"></h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body" id="detalle-cuerpo"></div></div></div></div>
+
+<div class="modal fade" id="modal-anular" tabindex="-1"><div class="modal-dialog"><form class="modal-content" id="form-anular">
+  <div class="modal-header"><h5 class="modal-title" id="anular-titulo"></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body"><label class="form-label">Motivo de la anulación (obligatorio)</label>
+    <input id="motivo" class="form-control" maxlength="300" required>
+    <div class="small text-muted mt-2">El stock de los productos se repone automáticamente.</div></div>
+  <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-danger">Anular venta</button></div>
+</form></div></div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'frontend/js/ventas.js' %}"></script>{% endblock %}

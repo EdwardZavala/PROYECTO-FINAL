@@ -1,0 +1,13 @@
+body { background: #f4f6f9; }
+.ws-punto { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #adb5bd; }
+.ws-punto.on { background: #20c997; box-shadow: 0 0 6px #20c997; }
+.resultado { cursor: pointer; }
+.resultado:hover { background: #eef4ff; }
+.resultado.sin-stock { opacity: .55; cursor: not-allowed; }
+@media (min-width: 992px) { .ticket-sticky { position: sticky; top: 12px; } }
+.total-grande { font-size: 1.8rem; font-weight: 700; }
+.tarjeta-dato .valor { font-size: 1.6rem; font-weight: 700; }
+.fila-resaltada { animation: resaltar 1.5s ease-out; }
+@keyframes resaltar { from { background: #fff3cd; } to { background: transparent; } }
+.tabla-scroll { overflow-x: auto; }
+.cantidad-input { width: 78px; }

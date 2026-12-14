@@ -1,0 +1,18 @@
+[run]
+source = .
+omit =
+    */migrations/*
+    */.venv/*
+    manage.py
+    config/wsgi.py
+    */apps.py
+    */tests.py
+    */test_*.py
+    utils/testing.py
+
+[report]
+fail_under = 60
+show_missing = True
+exclude_lines =
+    pragma: no cover
+    if __name__ == .__main__.:

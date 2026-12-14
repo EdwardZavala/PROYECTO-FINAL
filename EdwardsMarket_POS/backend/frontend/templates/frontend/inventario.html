@@ -1,0 +1,45 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block titulo %}Inventario | EdwardsMarket POS{% endblock %}
+{% block contenido %}
+<div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+  <input id="filtro-q" class="form-control" style="max-width:320px" placeholder="Buscar por nombre o código…">
+  <select id="filtro-cat" class="form-select" style="max-width:220px"><option value="">Todas las categorías</option></select>
+  <div class="ms-auto d-flex gap-2" id="acciones-escritura" hidden>
+    <button class="btn btn-outline-secondary" id="btn-nueva-cat"><i class="bi bi-tag"></i> Nueva categoría</button>
+    <button class="btn btn-primary" id="btn-nuevo"><i class="bi bi-plus-lg"></i> Nuevo producto</button>
+  </div>
+</div>
+<div class="card mb-3"><div class="card-body tabla-scroll">
+  <table class="table table-hover table-sm align-middle mb-2">
+    <thead><tr><th>Código</th><th>Producto</th><th>Categoría</th><th class="text-end">Precio</th><th class="text-end col-costo">Costo</th>
+      <th class="text-end">Stock</th><th class="text-end">Mínimo</th><th>Estado</th><th class="col-acciones"></th></tr></thead>
+    <tbody id="tabla"></tbody>
+  </table>
+  <div class="d-flex justify-content-between align-items-center" id="paginacion">
+    <span class="text-muted small" id="info-pagina"></span>
+    <div class="btn-group btn-group-sm"><button class="btn btn-outline-secondary" id="btn-ant">Anterior</button>
+      <button class="btn btn-outline-secondary" id="btn-sig">Siguiente</button></div>
+  </div>
+</div></div>
+
+<div class="card"><div class="card-header fw-semibold"><i class="bi bi-bell"></i> Alertas de stock pendientes</div>
+  <ul class="list-group list-group-flush" id="alertas"></ul></div>
+
+<div class="modal fade" id="modal-producto" tabindex="-1"><div class="modal-dialog"><form class="modal-content" id="form-producto">
+  <div class="modal-header"><h5 class="modal-title" id="modal-titulo">Producto</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body row g-2">
+    <div class="col-12"><label class="form-label">Código de barra</label><input id="p-codigo" class="form-control" maxlength="50" required></div>
+    <div class="col-12"><label class="form-label">Nombre</label><input id="p-nombre" class="form-control" maxlength="150" required></div>
+    <div class="col-12"><label class="form-label">Categoría</label><select id="p-categoria" class="form-select" required></select></div>
+    <div class="col-6"><label class="form-label">Precio de venta (S/)</label><input id="p-precio" type="number" min="0.01" step="0.01" class="form-control" required></div>
+    <div class="col-6"><label class="form-label">Costo (S/)</label><input id="p-costo" type="number" min="0" step="0.01" class="form-control" required></div>
+    <div class="col-4"><label class="form-label">Stock inicial</label><input id="p-stock" type="number" min="0" class="form-control" value="0"></div>
+    <div class="col-4"><label class="form-label">Stock mínimo</label><input id="p-minimo" type="number" min="0" class="form-control" value="5" required></div>
+    <div class="col-4"><label class="form-label">Unidad</label><input id="p-unidad" class="form-control" value="UNIDAD" maxlength="30"></div>
+    <div class="col-12 small text-muted" id="nota-stock">El stock cambia con ventas y compras (no se edita aquí).</div>
+  </div>
+  <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-primary">Guardar</button></div>
+</form></div></div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'frontend/js/inventario.js' %}"></script>{% endblock %}

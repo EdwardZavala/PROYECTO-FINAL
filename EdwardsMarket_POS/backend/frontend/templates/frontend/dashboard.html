@@ -1,0 +1,15 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block titulo %}Panel | EdwardsMarket POS{% endblock %}
+{% block roles %}ADMIN,SUPERVISOR{% endblock %}
+{% block contenido %}
+<h4 class="mb-3">Panel de control</h4>
+<div class="row g-3 mb-3" id="tarjetas"></div>
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card h-100"><div class="card-header fw-semibold"><i class="bi bi-exclamation-triangle"></i> Stock crítico</div>
+    <ul class="list-group list-group-flush" id="criticos"></ul></div></div>
+  <div class="col-lg-6"><div class="card h-100"><div class="card-header fw-semibold"><i class="bi bi-lightning"></i> Accesos directos</div>
+    <div class="card-body d-grid gap-2" id="accesos"></div></div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'frontend/js/dashboard.js' %}"></script>{% endblock %}

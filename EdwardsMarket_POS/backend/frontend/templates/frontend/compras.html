@@ -1,0 +1,46 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block titulo %}Compras | EdwardsMarket POS{% endblock %}
+{% block roles %}ADMIN{% endblock %}
+{% block contenido %}
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="card">
+      <div class="card-header fw-semibold"><i class="bi bi-truck"></i> Entrada de mercadería</div>
+      <div class="card-body">
+        <div class="row g-2 mb-3">
+          <div class="col-md-8"><label class="form-label" for="proveedor">Proveedor</label>
+            <select id="proveedor" class="form-select"></select></div>
+          <div class="col-md-4 d-flex align-items-end"><button class="btn btn-outline-secondary w-100" id="btn-proveedor"><i class="bi bi-plus-lg"></i> Nuevo proveedor</button></div>
+        </div>
+        <label class="form-label" for="buscador">Agregar producto</label>
+        <input id="buscador" class="form-control" placeholder="Nombre o código de barra" autocomplete="off">
+        <div id="resultados" class="list-group mt-2 mb-3"></div>
+        <div class="tabla-scroll"><table class="table table-sm align-middle">
+          <thead><tr><th>Producto</th><th>Cantidad</th><th>Costo unit. (S/)</th><th class="text-end">Subtotal</th><th></th></tr></thead>
+          <tbody id="lineas"><tr><td colspan="5" class="text-center text-muted">Sin productos.</td></tr></tbody></table></div>
+        <div class="d-flex justify-content-between align-items-center border-top pt-2">
+          <span class="fw-semibold">Total de la compra</span><span class="total-grande" id="total">S/ 0.00</span>
+        </div>
+        <button class="btn btn-success w-100 mt-3" id="btn-registrar" disabled>Registrar compra</button>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card"><div class="card-header fw-semibold">Últimas compras</div>
+      <ul class="list-group list-group-flush" id="historial"></ul></div>
+  </div>
+</div>
+
+<div class="modal fade" id="modal-proveedor" tabindex="-1"><div class="modal-dialog"><form class="modal-content" id="form-proveedor">
+  <div class="modal-header"><h5 class="modal-title">Nuevo proveedor</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body row g-2">
+    <div class="col-12"><label class="form-label">Razón social</label><input id="pv-nombre" class="form-control" maxlength="150" required></div>
+    <div class="col-6"><label class="form-label">RUC (11 dígitos)</label><input id="pv-ruc" class="form-control" pattern="\d{11}" maxlength="11" required></div>
+    <div class="col-6"><label class="form-label">Teléfono</label><input id="pv-telefono" class="form-control" maxlength="20"></div>
+    <div class="col-12"><label class="form-label">Contacto</label><input id="pv-contacto" class="form-control" maxlength="100"></div>
+  </div>
+  <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-primary">Guardar</button></div>
+</form></div></div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'frontend/js/compras.js' %}"></script>{% endblock %}
